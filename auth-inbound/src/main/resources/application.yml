@@ -1,0 +1,129 @@
+# Server 설정
+server:
+  port: 8088
+
+# Spring 설정
+spring:
+  application:
+    name: auth-service
+
+  # DataSource 설정 (MySQL - User 영구 저장)
+  datasource:
+    url: "jdbc:mysql://localhost:3306/labs-hcms?serverTimezone=Asia/Seoul&useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false"
+    username: "root"
+    password: "1234!"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create # 개발: create-drop, 운영: validate
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+    properties:
+      hibernate:
+        # SQL 포맷팅
+        format_sql: true
+
+        # SQL 주석 표시 (어떤 메서드에서 실행되었는지)
+        use_sql_comments: true
+
+        # 통계 정보 표시
+        generate_statistics: false
+
+        # JDBC 배치 크기
+        jdbc:
+          batch_size: 1000
+
+        # 쿼리 파라미터 로깅
+        type:
+          descriptor:
+            sql: trace
+
+  # MongoDB 설정 (SearchQuery 임시 저장)
+  data:
+    mongodb:
+      # 단일 서버 연결
+      host: localhost
+      port: 27017
+      database: auth_service
+
+      # 연결 풀 설정
+      auto-index-creation: true  # 인덱스 자동 생성 (개발 환경만)
+
+# Swagger/OpenAPI 설정
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    url: /api-docs
+    display-request-duration: true
+    groups-order: DESC
+    doc-expansion: none
+
+  packages-to-scan: com.dev.hobby.inbound
+  paths-to-match: /api/**
+
+  cache:
+    disabled: true
+
+  model-and-view-allowed: true
+  override-with-generic-response: false
+
+# Logging 설정
+logging:
+  level:
+    # Root 로그 레벨
+    root: INFO
+
+    # 애플리케이션 패키지 로그
+    com.dev.hobby: DEBUG
+    com.example.usermanagement: DEBUG  # 프로젝트 패키지에 맞게 수정
+
+    # === MySQL/JPA 로깅 ===
+
+    # Hibernate SQL 로그
+    org.hibernate.SQL: DEBUG
+
+    # JDBC 파라미터 바인딩 로그 (?, ?, ? 에 실제 값 표시)
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+    # 쿼리 결과 로그
+    org.hibernate.type.descriptor.sql.BasicExtractor: TRACE
+
+    # JPA/Hibernate 통계
+    org.hibernate.stat: DEBUG
+
+    # 트랜잭션 로그
+    org.springframework.transaction: DEBUG
+
+    # JDBC 연결 로그
+    org.springframework.jdbc.datasource: DEBUG
+
+    # Repository 로그
+    org.springframework.data.jpa: DEBUG
+
+    # 예외 상세 로그
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: ERROR
+
+    # 쿼리 실행 계획
+    org.hibernate.engine.query: DEBUG
+
+    # === MongoDB 로깅 ===
+
+    # MongoDB 쿼리 로그
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+
+    # MongoDB 연결 로그
+    org.mongodb.driver: INFO
+
+    # MongoDB 상세 로그 (개발 시에만)
+    org.mongodb.driver.connection: DEBUG
+    org.mongodb.driver.protocol: DEBUG

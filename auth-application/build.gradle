@@ -1,0 +1,15 @@
+dependencies {
+    implementation project(':auth-domain')
+    implementation project(':auth-outbound')
+
+    implementation 'org.springframework.boot:spring-boot-starter'
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+jar {
+    enabled = true
+    archiveBaseName = 'auth-application'
+}

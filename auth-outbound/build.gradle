@@ -1,0 +1,31 @@
+dependencies {
+    implementation project(':auth-domain')
+
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'com.mysql:mysql-connector-j'
+    implementation 'p6spy:p6spy:3.9.1'
+
+    // Hibernate 관련
+    implementation 'org.hibernate.orm:hibernate-core'
+    implementation 'org.hibernate.validator:hibernate-validator'
+
+    // === MongoDB (DocumentDB) ===
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+
+    // === Redis (MemoryDB) ===
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // === Connection Pool ===
+    implementation 'com.zaxxer:HikariCP'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    //testImplementation 'org.testcontainers:mongodb'
+    //testImplementation 'org.testcontainers:junit-jupiter'
+}
+
+jar {
+    enabled = true
+    archiveBaseName = 'auth-outbound'
+}

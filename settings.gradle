@@ -1,0 +1,5 @@
+rootProject.name = 'auth-module'
+include 'auth-inbound'
+include 'auth-domain'
+include 'auth-application'
+include 'auth-outbound'
